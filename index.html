@@ -178,6 +178,7 @@
         .stack { display: flex; flex-direction: column; gap: 1.2rem; }
         .narrow { max-width: 440px; }
 
+
         /* ---------- Section textures (palette colors only) ---------- */
         .block .wrap, footer .wrap { position: relative; z-index: 1; }
         /* Hero and footer: halftone print dots that fade toward the center */
@@ -304,11 +305,11 @@
         .btn-submit { width: 100%; margin-top: 0.4rem; }
         .btn-submit:disabled { opacity: 0.5; cursor: not-allowed; }
         .form-error { font-size: 0.86rem; color: var(--text-color); min-height: 1.4em; }
-        .form-note { font-size: 0.86rem; }
-        #success-message {
-            display: none; font-family: var(--font-display); font-style: italic; font-size: 1.3rem; line-height: 1.4;
-            color: var(--text-color); text-align: center; padding: 2.4rem 1rem;
-        }
+        .form-note { font-size: 0.86rem; color: var(--text-soft); }
+        .form-note a, .success-note a { color: var(--text-color); text-underline-offset: 3px; }
+        #success-message { display: none; text-align: center; padding: 2.4rem 1rem; }
+        .success-title { font-family: var(--font-display); font-style: italic; font-size: 1.3rem; line-height: 1.4; color: var(--text-color); margin: 0 0 1rem; }
+        .success-note { font-size: 0.92rem; color: var(--text-dim); margin: 0; }
 
         /* Venues */
         .venue-mail { font-family: var(--font-display); font-style: italic; font-size: 1.15rem; }
@@ -492,11 +493,13 @@
                             <div style="position: absolute; left: -5000px;" aria-hidden="true"><input type="text" name="b_9e95604a210cd0794a5c5c266_6f39babc9a" tabindex="-1" value=""></div>
                             <button type="submit" id="submit-btn" class="btn btn-submit">Request access</button>
                             <p class="form-error" id="form-error" role="alert"></p>
-                            <!-- SURVEY LINK: when your Google Form is live, delete the comment markers around the next line and replace SURVEY_LINK with the form's link -->
-                            <!-- <p class="form-note">Help us shape it: <a href="SURVEY_LINK" target="_blank" rel="noopener">take our 4-minute survey</a>.</p> -->
+                            <p class="form-note">Help us shape it: take our 5-minute survey in <a href="https://docs.google.com/forms/d/e/1FAIpQLSfAYuZ5m9ckDL9nDmonDIFy71BCkNka-16-jB09DPzzEl4Cjw/viewform" target="_blank" rel="noopener">English</a> or <a href="https://docs.google.com/forms/d/e/1FAIpQLSfHikyLCqC6RoTYGE2edL-QA4dYozD6w8YPuXgWVaJFd-yqUA/viewform" target="_blank" rel="noopener">Español</a>.</p>
                         </form>
 
-                        <div id="success-message" role="status">You are on the list.<br>Watch your inbox.</div>
+                        <div id="success-message" role="status">
+                            <p class="success-title" id="success-title">You are on the list.<br>Watch your inbox.</p>
+                            <p class="success-note">While you're here, help us shape the nights: <a href="https://docs.google.com/forms/d/e/1FAIpQLSfAYuZ5m9ckDL9nDmonDIFy71BCkNka-16-jB09DPzzEl4Cjw/viewform" target="_blank" rel="noopener">take the 5-minute survey</a> (<a href="https://docs.google.com/forms/d/e/1FAIpQLSfHikyLCqC6RoTYGE2edL-QA4dYozD6w8YPuXgWVaJFd-yqUA/viewform" target="_blank" rel="noopener">en español</a>).</p>
+                        </div>
                     </div>
                 </div>
             </section>
@@ -588,25 +591,53 @@
             const submitBtn = document.getElementById('submit-btn');
             const formError = document.getElementById('form-error');
 
+            const successTitle = document.getElementById('success-title');
+
+            function showDone(html) {
+                successTitle.innerHTML = html;
+                form.style.opacity = '0';
+                setTimeout(() => { form.style.display = 'none'; successMessage.style.display = 'block'; }, 500);
+            }
+            function showError(text) {
+                formError.textContent = text;
+                submitBtn.innerText = 'Request access';
+                submitBtn.disabled = false;
+            }
+
+            // Sends the form to Mailchimp's JSON endpoint so we can show the real result.
             form.addEventListener('submit', function(e) {
                 e.preventDefault();
                 formError.textContent = '';
-                const originalText = submitBtn.innerText;
-                submitBtn.innerText = "Processing...";
+                submitBtn.innerText = 'Processing...';
                 submitBtn.disabled = true;
 
-                const formData = new FormData(form);
-                fetch(form.action, { method: 'POST', body: formData, mode: 'no-cors' })
-                .then(() => {
-                    form.style.opacity = '0';
-                    setTimeout(() => { form.style.display = 'none'; successMessage.style.display = 'block'; }, 500);
-                })
-                .catch((error) => {
-                    console.error('Error:', error);
-                    formError.textContent = "Issue connecting to the list. Please try again.";
-                    submitBtn.innerText = originalText;
-                    submitBtn.disabled = false;
-                });
+                const params = new URLSearchParams(new FormData(form)).toString();
+                const cb = 'mc_cb_' + Date.now();
+                const script = document.createElement('script');
+                const timer = setTimeout(() => {
+                    cleanup();
+                    showError('Issue connecting to the list. Please try again in a moment.');
+                }, 12000);
+                function cleanup() { clearTimeout(timer); delete window[cb]; script.remove(); }
+
+                window[cb] = function(res) {
+                    cleanup();
+                    const msg = String((res && res.msg) || '').replace(/<[^>]*>/g, '').replace(/^\d+\s*-\s*/, '');
+                    if (res && res.result === 'success') {
+                        showDone('You are on the list.<br>Watch your inbox.');
+                    } else if (/already subscribed/i.test(msg)) {
+                        showDone("You're already on the list.<br>We'll be in touch soon.");
+                    } else if (/too many/i.test(msg)) {
+                        showError('Too many sign-up attempts with this email. Please try again later.');
+                    } else if (/email/i.test(msg)) {
+                        showError("That email doesn't look right. Please check it and try again.");
+                    } else {
+                        showError(msg || 'Something went wrong. Please try again.');
+                    }
+                };
+                script.onerror = function() { cleanup(); showError('Issue connecting to the list. Please try again in a moment.'); };
+                script.src = form.action.replace('/subscribe/post?', '/subscribe/post-json?') + '&' + params + '&c=' + cb;
+                document.body.appendChild(script);
             });
         });
     </script>
