@@ -219,7 +219,7 @@
         /* Join: a low burgundy spotlight over a fine diagonal weave */
         .block.tx-spot {
             background-image:
-                radial-gradient(ellipse 60% 70% at 75% 0%, rgba(101, 0, 11, 0.38) 0%, rgba(101, 0, 11, 0) 70%),
+                radial-gradient(ellipse 60% 70% at 75% 0%, rgba(101, 0, 11, 0.18) 0%, rgba(101, 0, 11, 0) 70%),
                 repeating-linear-gradient(135deg, rgba(255, 255, 240, 0.028) 0 1px, transparent 1px 7px);
         }
         /* Questions: faint squared paper */
@@ -311,6 +311,30 @@
         .success-title { font-family: var(--font-display); font-style: italic; font-size: 1.3rem; line-height: 1.4; color: var(--text-color); margin: 0 0 1rem; }
         .success-note { font-size: 0.92rem; color: var(--text-dim); margin: 0; }
 
+        /* Survey stub, torn off the pass */
+        .pass-col { display: flex; flex-direction: column; }
+        .stub {
+            position: relative; margin-top: -1px; padding: 1.7rem 2rem 1.9rem;
+            border: 1px solid var(--border-dim); border-top: 1px dashed var(--border-dim);
+            background: linear-gradient(180deg, rgba(101, 0, 11, 0.32), rgba(101, 0, 11, 0.16)), var(--bg-color);
+            display: flex; flex-direction: column; gap: 0.9rem;
+        }
+        .stub::before, .stub::after {
+            content: ""; position: absolute; top: -10px; width: 18px; height: 18px;
+            border-radius: 50%; background: var(--bg-color); border: 1px solid var(--border-dim);
+        }
+        .stub::before { left: -10px; clip-path: inset(0 0 0 50%); }
+        .stub::after { right: -10px; clip-path: inset(0 50% 0 0); }
+        .stub-head { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; }
+        .stub-head .label { color: var(--text-dim); }
+        .stub-time { font-family: var(--font-display); font-style: italic; font-size: 1rem; color: var(--text-color); white-space: nowrap; }
+        .stub h3 { font-size: clamp(1.35rem, 2.6vw, 1.6rem); color: var(--text-color); }
+        .stub p { font-size: 0.95rem; }
+        .stub-actions { display: flex; flex-wrap: wrap; gap: 0.8rem; margin-top: 0.4rem; }
+        .stub-actions .btn { flex: 1 1 180px; padding: 0.9rem 1.2rem; white-space: nowrap; letter-spacing: 0.22em; }
+        .btn-ghost { background: transparent; border-color: var(--border-dim); }
+        .btn-ghost:hover { background: transparent; border-color: var(--text-color); box-shadow: none; }
+
         /* Venues */
         .venue-mail { font-family: var(--font-display); font-style: italic; font-size: 1.15rem; }
         .venue-note { font-style: italic; font-size: 0.95rem; color: var(--text-dim); }
@@ -350,6 +374,7 @@
             .wrap { padding: 0 1.4rem; }
             .timeline strong { width: 5.2rem; }
             .pass { padding: 1.5rem; }
+            .stub { padding: 1.4rem 1.5rem 1.6rem; }
         }
         @media (prefers-reduced-motion: reduce) {
             html { scroll-behavior: auto; }
@@ -465,7 +490,8 @@
                         </ul>
                     </div>
 
-                    <div class="pass reveal">
+                    <div class="pass-col reveal">
+                    <div class="pass">
                         <div class="pass-head"><strong>Founding Member Pass</strong><span class="label">Admit one</span></div>
                         <form id="subscribe-form" class="form-group" action="https://the-middle-third.us1.list-manage.com/subscribe/post?u=9e95604a210cd0794a5c5c266&amp;id=6f39babc9a&amp;f_id=00c07de2f0" method="post">
                             <div class="field">
@@ -494,13 +520,23 @@
                             <div style="position: absolute; left: -5000px;" aria-hidden="true"><input type="text" name="b_9e95604a210cd0794a5c5c266_6f39babc9a" tabindex="-1" value=""></div>
                             <button type="submit" id="submit-btn" class="btn btn-submit">Request access</button>
                             <p class="form-error" id="form-error" role="alert"></p>
-                            <p class="form-note">Help us shape it: take our 5-minute survey in <a href="https://docs.google.com/forms/d/e/1FAIpQLSfAYuZ5m9ckDL9nDmonDIFy71BCkNka-16-jB09DPzzEl4Cjw/viewform" target="_blank" rel="noopener">English</a> or <a href="https://docs.google.com/forms/d/e/1FAIpQLSfHikyLCqC6RoTYGE2edL-QA4dYozD6w8YPuXgWVaJFd-yqUA/viewform" target="_blank" rel="noopener">Español</a>.</p>
                         </form>
 
                         <div id="success-message" role="status">
                             <p class="success-title" id="success-title">You are on the list.<br>Watch your inbox.</p>
-                            <p class="success-note">While you're here, help us shape the nights: <a href="https://docs.google.com/forms/d/e/1FAIpQLSfAYuZ5m9ckDL9nDmonDIFy71BCkNka-16-jB09DPzzEl4Cjw/viewform" target="_blank" rel="noopener">take the 5-minute survey</a> (<a href="https://docs.google.com/forms/d/e/1FAIpQLSfHikyLCqC6RoTYGE2edL-QA4dYozD6w8YPuXgWVaJFd-yqUA/viewform" target="_blank" rel="noopener">en español</a>).</p>
+                            <p class="success-note">One more thing: the survey just below takes five minutes and helps us shape the nights.</p>
                         </div>
+                    </div>
+
+                    <div class="stub" id="survey">
+                        <div class="stub-head"><span class="label">Shape the first night</span><span class="stub-time">5 minutes</span></div>
+                        <h3>Tell us what makes <em>a great match night.</em></h3>
+                        <p>Your answers decide which nights we pick, which matches we show and what's on the menu.</p>
+                        <div class="stub-actions">
+                            <a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSfAYuZ5m9ckDL9nDmonDIFy71BCkNka-16-jB09DPzzEl4Cjw/viewform" target="_blank" rel="noopener">Take the survey</a>
+                            <a class="btn btn-ghost" href="https://docs.google.com/forms/d/e/1FAIpQLSfHikyLCqC6RoTYGE2edL-QA4dYozD6w8YPuXgWVaJFd-yqUA/viewform" target="_blank" rel="noopener" lang="es">En español</a>
+                        </div>
+                    </div>
                     </div>
                 </div>
             </section>
