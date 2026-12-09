@@ -168,6 +168,10 @@
         .hero .lead { font-size: 1.1rem; max-width: 500px; }
         .cta-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 1rem 2rem; margin-top: 0.4rem; }
         .leagues { margin-top: 1.6rem; }
+        .preview-note { display: inline-flex; align-items: center; gap: 0.7rem; margin: 1.4rem 0 0; padding: 0.55rem 1.1rem; border: 1px solid var(--border-dim); border-radius: 999px; font-size: 0.95rem; color: var(--text-dim); text-decoration: none; transition: border-color 0.2s ease, color 0.2s ease; }
+        .preview-note em { font-family: var(--font-display); font-style: italic; font-size: 1.05rem; color: var(--text-color); }
+        .preview-note .dot { width: 7px; height: 7px; border-radius: 50%; background: #b3202f; box-shadow: 0 0 0 4px var(--accent-glow); flex: none; }
+        .preview-note:hover { border-color: var(--text-color); color: var(--text-color); }
 
         /* Sections */
         section { scroll-margin-top: 1rem; }
@@ -419,6 +423,7 @@
                         <a class="btn" href="#join">Request a seat</a>
                         <a class="arrow-link" href="#how">How it works <span aria-hidden="true">&rarr;</span></a>
                     </div>
+                    <a class="preview-note" href="#join"><span class="dot" aria-hidden="true"></span><span><em>Free preview night,</em> late January. Founding members only.</span></a>
                     <p class="label leagues">Champions League · LaLiga · Premier League</p>
                 </div>
             </section>
@@ -481,8 +486,9 @@
                     <div class="stack narrow reveal">
                         <p class="label">Founding members</p>
                         <h2>Be among <em>the first</em></h2>
-                        <p>We open during the Champions League knockout phase. Members hear first.</p>
+                        <p>We open in February, during the Champions League knockout phase. Before that, a free preview night in late January for a small group of founding members.</p>
                         <ul class="perks">
+                            <li>A chance at our free preview night in late January</li>
                             <li>Early access to reservations</li>
                             <li>A bring-a-friend offer</li>
                             <li>A vote on which matches we show</li>
@@ -524,14 +530,14 @@
 
                         <div id="success-message" role="status">
                             <p class="success-title" id="success-title">You are on the list.<br>Watch your inbox.</p>
-                            <p class="success-note">One more thing: the survey just below takes five minutes and helps us shape the nights.</p>
+                            <p class="success-note">One more thing: the survey just below takes five minutes and helps us shape the nights. Survey takers get first priority for the preview night.</p>
                         </div>
                     </div>
 
                     <div class="stub" id="survey">
                         <div class="stub-head"><span class="label">Shape the first night</span><span class="stub-time">5 minutes</span></div>
                         <h3>Tell us what makes <em>a great match night.</em></h3>
-                        <p>Your answers decide which nights we pick, which matches we show and what's on the menu.</p>
+                        <p>Your answers decide which nights we pick, which matches we show and what's on the menu. Everyone who takes it gets first priority for our free preview night.</p>
                         <div class="stub-actions">
                             <a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSfAYuZ5m9ckDL9nDmonDIFy71BCkNka-16-jB09DPzzEl4Cjw/viewform" target="_blank" rel="noopener">Take the survey</a>
                             <a class="btn btn-ghost" href="https://docs.google.com/forms/d/e/1FAIpQLSfHikyLCqC6RoTYGE2edL-QA4dYozD6w8YPuXgWVaJFd-yqUA/viewform" target="_blank" rel="noopener" lang="es">En español</a>
