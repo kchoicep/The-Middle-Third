@@ -172,6 +172,7 @@
         .preview-note em { font-family: var(--font-display); font-style: italic; font-size: 1.05rem; color: var(--text-color); }
         .preview-note .dot { width: 7px; height: 7px; border-radius: 50%; background: #b3202f; box-shadow: 0 0 0 4px var(--accent-glow); flex: none; }
         .preview-note:hover { border-color: var(--text-color); color: var(--text-color); }
+        .preview-note .pn-m { display: none; }
 
         /* Sections */
         section { scroll-margin-top: 1rem; }
@@ -379,6 +380,12 @@
             .timeline strong { width: 5.2rem; }
             .pass { padding: 1.5rem; }
             .stub { padding: 1.4rem 1.5rem 1.6rem; }
+            .preview-note { border-radius: 14px; padding: 0.8rem 1.3rem 0.8rem 1.1rem; gap: 0.9rem; text-align: left; }
+            .preview-note .pn-text { display: flex; flex-direction: column; gap: 0.2rem; }
+            .preview-note em { font-size: 1.2rem; line-height: 1.15; }
+            .preview-note .pn-d { display: none; }
+            .preview-note .pn-m { display: block; font-size: 0.85rem; letter-spacing: 0.04em; line-height: 1.3; }
+            .leagues { letter-spacing: 0.2em; font-size: 0.7rem; text-wrap: balance; }
         }
         @media (prefers-reduced-motion: reduce) {
             html { scroll-behavior: auto; }
@@ -423,7 +430,7 @@
                         <a class="btn" href="#join">Request a seat</a>
                         <a class="arrow-link" href="#how">How it works <span aria-hidden="true">&rarr;</span></a>
                     </div>
-                    <a class="preview-note" href="#join"><span class="dot" aria-hidden="true"></span><span><em>Free preview night,</em> late January. Founding members only.</span></a>
+                    <a class="preview-note" href="#join"><span class="dot" aria-hidden="true"></span><span class="pn-text"><em>Free preview night</em><span class="pn-d">, late January. Founding members only.</span><span class="pn-m">Late January · Founding members only</span></span></a>
                     <p class="label leagues">Champions League · LaLiga · Premier League</p>
                 </div>
             </section>
