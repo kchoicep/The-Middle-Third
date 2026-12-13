@@ -281,7 +281,7 @@
         .band blockquote .w { transition: opacity 0.15s linear; }
 
         /* Sections */
-        section { scroll-margin-top: 1rem; }
+        section { scroll-margin-top: 1rem; } #survey { scroll-margin-top: 1.5rem; }
         .block .wrap { padding-top: 6.5rem; padding-bottom: 6.5rem; }
         .section-head { display: flex; flex-direction: column; gap: 1.1rem; margin-bottom: 3.4rem; max-width: 620px; }
         .split { display: flex; flex-wrap: wrap; gap: 3.5rem; }
@@ -900,6 +900,15 @@
                 document.body.classList.add('site-entered');
                 window.scrollTo(0, 0);
             });
+
+            // A link straight to a section (like /#survey from the QR codes) skips the gate
+            (function () {
+                const id = location.hash.slice(1);
+                const target = id && document.getElementById(id);
+                if (!target) return;
+                document.body.classList.add('site-entered');
+                requestAnimationFrame(function () { target.scrollIntoView({ block: 'start' }); });
+            })();
 
             // Gentle reveal on scroll
             if ('IntersectionObserver' in window) {
