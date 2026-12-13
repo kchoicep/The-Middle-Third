@@ -129,12 +129,16 @@
             cursor: pointer;
             letter-spacing: 0.4em;
             transition: background-color 0.4s ease, color 0.4s ease, border-color 0.4s ease;
+            -webkit-tap-highlight-color: transparent; touch-action: manipulation;
         }
-        .btn-enter:hover {
+        /* Same fill on every device: hover where there is a mouse, a tap everywhere else */
+        @media (hover: hover) { .btn-enter:hover { background-color: var(--text-color); color: var(--bg-color); border-color: var(--text-color); } }
+        .btn-enter:focus-visible, .btn-enter.is-pressed {
             background-color: var(--text-color);
             color: var(--bg-color);
             border-color: var(--text-color);
         }
+        .btn-enter:focus-visible { outline: 2px solid var(--text-color); outline-offset: 4px; }
         .gate-foot { position: absolute; bottom: 2.2rem; left: 0; right: 0; }
 
         /* ---------- STATE 2: THE LOBBY ---------- */
@@ -897,8 +901,14 @@
             // The gate
             const enterButton = document.getElementById('enter-btn');
             enterButton.addEventListener('click', function() {
-                document.body.classList.add('site-entered');
-                window.scrollTo(0, 0);
+                if (enterButton.classList.contains('is-pressed')) return;
+                // Let the button fill first (the same animation as hover on desktop), then fade into the site
+                enterButton.classList.add('is-pressed');
+                const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+                setTimeout(function () {
+                    document.body.classList.add('site-entered');
+                    window.scrollTo(0, 0);
+                }, still ? 0 : 420);
             });
 
             // A link straight to a section (like /#survey from the QR codes) skips the gate
