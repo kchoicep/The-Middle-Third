@@ -133,6 +133,7 @@
         }
         /* Same fill on every device: hover where there is a mouse, a tap everywhere else */
         @media (hover: hover) { .btn-enter:hover { background-color: var(--text-color); color: var(--bg-color); border-color: var(--text-color); } }
+        .btn-enter.is-pressed { transition-duration: 0.12s; }
         .btn-enter:focus-visible, .btn-enter.is-pressed {
             background-color: var(--text-color);
             color: var(--bg-color);
@@ -902,13 +903,14 @@
             const enterButton = document.getElementById('enter-btn');
             enterButton.addEventListener('click', function() {
                 if (enterButton.classList.contains('is-pressed')) return;
-                // Let the button fill first (the same animation as hover on desktop), then fade into the site
+                // Fill the button first (the same look as hover on desktop), hold it a beat, then fade into the site.
+                // The fill is a color change, not motion, so it shows even with Reduce Motion on.
                 enterButton.classList.add('is-pressed');
                 const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
                 setTimeout(function () {
                     document.body.classList.add('site-entered');
                     window.scrollTo(0, 0);
-                }, still ? 0 : 420);
+                }, still ? 350 : 550);
             });
 
             // A link straight to a section (like /#survey from the QR codes) skips the gate
