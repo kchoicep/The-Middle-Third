@@ -140,6 +140,16 @@
         }
         .btn-enter.is-pressed, .btn-enter:focus-visible { background-size: 100% 100%; color: var(--bg-color); border-color: var(--text-color); }
         .nobr { white-space: nowrap; }
+        /* Optical centering: a period at the end of a centered line (balanced by a matching space at the start), and the trailing letter-spacing
+           of tracked capitals, make text look shifted left. These nudge it back to where the eye expects. */
+        .opt { display: inline-block; width: 0.22em; }
+        .opt-i { width: 0.2em; }
+        .opt-t { width: 0.35em; }
+        .gate-whisper, .gate-foot, .hero-eyebrow { text-indent: 0.2em; }
+        .btn-enter { text-indent: 0.4em; }
+        .btn { text-indent: 0.28em; }
+        .stub-actions .btn { text-indent: 0.22em; }
+        .nav-cta { text-indent: 0.22em; }
         .hero-eyebrow { white-space: nowrap; font-size: min(0.78rem, 3.1vw); }
         .btn-enter:focus-visible { outline: 2px solid var(--text-color); outline-offset: 4px; }
 
@@ -530,7 +540,7 @@
             .site-nav .nav-cta { display: none; }
             .menu-btn { display: inline-flex; }
             .brand { white-space: nowrap; font-size: 1.15rem; }
-            .nav-cta { padding: 0.7rem 0.85rem; letter-spacing: 0.16em; font-size: 0.74rem; }
+            .nav-cta { padding: 0.7rem 0.85rem; letter-spacing: 0.16em; text-indent: 0.16em; font-size: 0.74rem; }
             .grid-3 { grid-template-columns: 1fr; }
             .step { padding: 1.8rem 0; }
             .step + .step { padding-left: 0; border-left: 0; border-top: 1px solid var(--ink-border); }
@@ -550,7 +560,7 @@
         }
         @media (max-width: 360px) {
             .brand { font-size: 1rem; }
-            .nav-cta { padding: 0.65rem 0.7rem; letter-spacing: 0.12em; font-size: 0.72rem; }
+            .nav-cta { padding: 0.65rem 0.7rem; letter-spacing: 0.12em; text-indent: 0.12em; font-size: 0.72rem; }
         }
         @media (prefers-reduced-motion: reduce) {
             html { scroll-behavior: auto; }
@@ -625,8 +635,8 @@
                 <div class="wrap">
                     <img src="logo-lockup.svg" alt="The Middle Third, Madrid" class="hero-lockup" width="796" height="600">
                     <p class="label hero-eyebrow">A matchday pop-up · Madrid</p>
-                    <h1>Big matches.<br>Small rooms.<br><em>Your people.</em></h1>
-                    <p class="tagline"><span class="nobr">Not the bar.</span> <span class="nobr">Not the sofa.</span><br><span class="nobr">The space in between.</span></p>
+                    <h1><span class="opt" aria-hidden="true"></span>Big matches.<br><span class="opt" aria-hidden="true"></span>Small rooms.<br><em><span class="opt opt-i" aria-hidden="true"></span>Your people.</em></h1>
+                    <p class="tagline"><span class="nobr"><span class="opt opt-t" aria-hidden="true"></span>Not the bar.</span> <span class="nobr">Not the sofa.</span><br><span class="nobr"><span class="opt opt-t" aria-hidden="true"></span>The space in between.</span></p>
                     <p class="lead">A reserved seat for the Champions League, in a room of twenty to thirty. Food comes to your table. The same faces come back every week.</p>
                     <div class="cta-row">
                         <a class="btn" href="#join">Join the list</a>
